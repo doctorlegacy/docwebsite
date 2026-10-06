@@ -364,6 +364,7 @@ body.dark-mode header.scrolled .social-icons {
     -webkit-user-select: none;
     -moz-user-select: none;
     -ms-user-select: none;
+    touch-action: pan-y;
     margin: 0;
     padding-top: 0;
     padding-bottom: 0;
@@ -379,31 +380,60 @@ body.dark-mode header.scrolled .social-icons {
     width: calc(16vw * 36);
     animation: scroll 40s linear infinite;
     transform: translateX(6.5vw);
+    touch-action: pan-y;
 }
 
 
-.carousel img {
+.carousel-slot {
     flex-shrink: 0;
+    position: relative;
     width: 16vw;
     height: 30.3vw;
+    border-radius: 10px;
+    overflow: hidden;
+    touch-action: pan-y;
+    transition: box-shadow 0.3s ease, border-radius 0.3s ease;
+    cursor: pointer;
+}
+
+.carousel-slot img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     user-select: none;
     -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    object-fit: cover;
-    margin-right: 0px;
-    border-radius: 10px;
-    transition: box-shadow 0.3s ease, border-radius 0.3s ease;
+    -webkit-user-drag: none;
+    pointer-events: none;
+}
+
+.carousel-slot .img-front {
+    opacity: 0;
+}
+
+.carousel-slot.active .img-front {
+    opacity: 1;
+}
+
+.carousel-slot.active .img-side {
+    opacity: 0;
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .carousel img:hover {
+    .carousel-slot:hover {
         box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.1);
         border-radius: 50px;
     }
+    .carousel-slot:hover .img-front {
+        opacity: 1;
+    }
+    .carousel-slot:hover .img-side {
+        opacity: 0;
+    }
 }
 
-.carousel img.touch-active {
+.carousel-slot.active {
     box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.1);
     border-radius: 50px;
 }
@@ -724,12 +754,12 @@ body.dark-mode .model-name-text {
 }
 
 @media (hover: hover) and (pointer: fine) {
-    body.dark-mode .carousel img:hover {
+    body.dark-mode .carousel-slot:hover {
         box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.1);
     }
 }
 
-body.dark-mode .carousel img.touch-active {
+body.dark-mode .carousel-slot.active {
     box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.1);
 } 
 
@@ -1603,7 +1633,7 @@ body.dark-mode .cta-secondary {
         min-height: 100vh;
     }
     
-    .carousel img {
+    .carousel-slot {
         width: 16.67vw;
         height: 31.5vw;
     }
@@ -1647,7 +1677,7 @@ body.dark-mode .cta-secondary {
         min-height: 100vh;
     }
     
-    .carousel img {
+    .carousel-slot {
         width: 20vw;
         height: 37.78vw;
     }
@@ -1739,15 +1769,14 @@ body.dark-mode .cta-secondary {
         min-height: 100vh;
     }
     
-    .carousel img {
+    .carousel-slot {
         width: 20.83vw;
         height: 39.32vw;
         border-radius: 8px;
     }
     
-    
     @media (hover: hover) and (pointer: fine) {
-        .carousel img:hover {
+        .carousel-slot:hover {
             border-radius: 40px;
         }
     }
@@ -1857,7 +1886,7 @@ body.dark-mode .cta-secondary {
         min-height: 100vh;
     }
     
-    .carousel img {
+    .carousel-slot {
         width: 23.33vw;
         height: 44.17vw;
     }
@@ -2279,7 +2308,7 @@ body.dark-mode .cta-secondary {
         }
     }
     
-    .carousel img {
+    .carousel-slot {
         width: 56vw;
         height: 105.95vw;
     }
