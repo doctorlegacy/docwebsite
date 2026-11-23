@@ -119,19 +119,15 @@ header.scrolled .profile-container {
     object-fit: contain;
     border: none;
     background: transparent;
-    transition: transform 0.15s ease, width 0.35s cubic-bezier(0.22, 1, 0.36, 1), height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.15s ease, width 0.35s cubic-bezier(0.22, 1, 0.36, 1), height 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease-in;
     cursor: pointer;
     position: relative;
     z-index: 3;
-}
-
-.profile-pic:not(.noeye-mode) {
-    mix-blend-mode: difference;
-    filter: brightness(0) invert(1);
+    filter: none;
 }
 
 body.dark-mode .profile-pic:not(.noeye-mode) {
-    filter: brightness(0) invert(1);
+    filter: brightness(0) saturate(100%) invert(100%);
 }
 
 body.dark-mode .profile-pic.noeye-mode {
@@ -198,13 +194,16 @@ header.scrolled .text-content {
     font-size: 30px;
     letter-spacing: -0.02em;
     margin: 0;
-    color: #ffffff;
+    color: #000000;
     user-select: text;
     -webkit-user-select: text;
     -moz-user-select: text;
     -ms-user-select: text;
-    transition: font-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    mix-blend-mode: difference;
+    transition: font-size 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease-in;
+}
+
+body.dark-mode .text-content h1 {
+    color: #FFFFFF;
 }
 
 .text-content h2 {
@@ -688,8 +687,6 @@ body.dark-mode .commissions.expanded {
 body.dark-mode {
     background-color: #1A1A1A;
 }
-
-body.dark-mode .text-content h1 {}
 
 body.dark-mode .text-content h2 {
     color: #9D9D9D;
@@ -1973,6 +1970,16 @@ body.dark-mode .cta-secondary {
     .profile-pic,
     .text-content h1 {
         transition: none !important;
+    }
+
+    .profile-pic:not(.noeye-mode) {
+        mix-blend-mode: difference;
+        filter: brightness(0) invert(1) !important;
+    }
+
+    .text-content h1 {
+        color: #ffffff !important;
+        mix-blend-mode: difference;
     }
 
     body {
